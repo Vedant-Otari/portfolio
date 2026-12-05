@@ -3,6 +3,29 @@ import clonetubes from "../images/clonetubes.png";
 
 export const projects = [
   {
+    name: "Financial literacy and learning platform",
+    description: [
+      "Led the architecture and end-to-end development of the student portal using Laravel, Inertia.js, Vue.js, and PostgreSQL",
+      "Developed student registration, OTP verification, campaign-based onboarding, and account management workflows",
+      "Built interactive learning modules featuring HLS video streaming, synchronized transcripts, PDF reader, quizzes, and progress tracking",
+      "Implemented assessment and gamification engines with score-based unlocking, configurable pass thresholds, XP, badges, and student levels",
+      "Ensured code quality through Pest feature testing, PHPStan, and domain-driven Action/DTO architecture"
+    ],
+    tech: [
+      "Laravel",
+      "Inertia.js",
+      "Vue.js",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "HLS Streaming",
+      "Pest",
+      "Docker"
+    ],
+    purpose: "Company Project",
+    type: "Website",
+    is_work: true,
+  },
+  {
     name: "Theatre platform to track shows and connect with artists",
     description: [
       "Built and maintained scalable RESTful APIs and backend architecture using Laravel",
