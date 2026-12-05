@@ -146,17 +146,24 @@ export default function About() {
           transition={{ duration: 1 }}
           className="mx-auto flex items-center bg-tertiary p-5 text-center text-white md:rounded-tl-xl md:p-10 md:text-left md:text-xl"
         >
-          Software Developer with hands-on experience building scalable
-          full-stack applications using React, Node.js, Laravel, and Vue.js.
+          Software Engineer with nearly 3 years of industry experience
+          building and maintaining scalable, production-ready full-stack
+          applications using React, Node.js, Laravel, and Vue.js.
+
           <br />
           <br />
-          Strong focus on designing RESTful APIs, optimizing database
-          performance, and developing efficient, maintainable systems.
+
+          Experienced in designing RESTful APIs, developing backend
+          architectures, optimizing database performance, and building
+          maintainable, efficient applications. Have contributed to
+          large-scale platforms supporting 27,000+ users.
+
           <br />
           <br />
-          Experienced in integrating third-party services like Stripe,
-          ShipStation, and SendGrid, with a focus on delivering reliable and
-          production-ready solutions.
+
+          Skilled in integrating third-party services, payment gateways,
+          with a strong focus on code quality,
+          system reliability, and delivering scalable software solutions.
         </motion.article>
       </div>
     </section>
