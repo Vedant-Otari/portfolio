@@ -31,14 +31,14 @@ function App() {
     <>
       {!istouch && (
         <AnimatedCursor
-          innerSize={14}
-          outerSize={25}
-          color="92, 131, 156"
-          trailingSpeed={4}
-          outerAlpha={0.3}
-          innerScale={0.7}
+          innerSize={10}
+          outerSize={30}
+          color="48, 139, 142"
+          trailingSpeed={2}
+          outerAlpha={0.22}
+          innerScale={1}
           // showSystemCursor={true}
-          outerScale={2}
+          outerScale={1.6}
         />
       )}
       <AnimatePresence mode="wait">
