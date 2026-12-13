@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.228a2135.css",
-    "main.js": "/portfolio/static/js/main.62c1b912.js",
+    "main.css": "/portfolio/static/css/main.70d4e56c.css",
+    "main.js": "/portfolio/static/js/main.4b232cc8.js",
     "static/media/clonetubes.png": "/portfolio/static/media/clonetubes.03a93ab71920287bfcc4.png",
     "static/media/hero-img.png": "/portfolio/static/media/hero-img.853b4d2d732e821f2956.png",
     "static/media/BestDeal.jpg": "/portfolio/static/media/BestDeal.d9e10b25249ea713942d.jpg",
@@ -12,11 +12,11 @@
     "static/media/wave1.svg": "/portfolio/static/media/wave1.30ce5169e2bb7716b4a0cdcc467b8621.svg",
     "static/media/blob2.svg": "/portfolio/static/media/blob2.af66cc8b751881597e3f71e177efc36c.svg",
     "static/media/blob1.svg": "/portfolio/static/media/blob1.ccfead5cf3d2a32a244f82222f9b0bf4.svg",
-    "main.228a2135.css.map": "/portfolio/static/css/main.228a2135.css.map",
-    "main.62c1b912.js.map": "/portfolio/static/js/main.62c1b912.js.map"
+    "main.70d4e56c.css.map": "/portfolio/static/css/main.70d4e56c.css.map",
+    "main.4b232cc8.js.map": "/portfolio/static/js/main.4b232cc8.js.map"
   },
   "entrypoints": [
-    "static/css/main.228a2135.css",
-    "static/js/main.62c1b912.js"
+    "static/css/main.70d4e56c.css",
+    "static/js/main.4b232cc8.js"
   ]
 }
