@@ -4,6 +4,7 @@ import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Hero from "./components/Hero";
+import AIChatbot from "./components/AIChatbot";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import AnimatedCursor from "react-animated-cursor";
@@ -80,6 +81,7 @@ function App() {
           </motion.div>
         )}
       </AnimatePresence>
+      <AIChatbot />
     </>
   );
 }

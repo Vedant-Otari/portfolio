@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-chat",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-20",
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_DAILY_LIMITS",
+        "class_name": "ChatDailyLimits"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ChatDailyLimits"]
+    }
+  ],
+
+  "ratelimits": [
+    {
+      "name": "CHAT_BURST_LIMITER",
+      "namespace_id": "7302061819",
+      "simple": {
+        "limit": 3,
+        "period": 10
+      }
+    },
+    {
+      "name": "CHAT_MINUTE_LIMITER",
+      "namespace_id": "7302061820",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}
