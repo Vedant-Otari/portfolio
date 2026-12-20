@@ -203,9 +203,21 @@ export default {
         ],
         max_tokens: 300,
         temperature: 0.3,
+        chat_template_kwargs: {
+          enable_thinking: false,
+        },
       });
 
-      if (typeof result?.response !== "string" || !result.response.trim()) {
+      const modelReply =
+        typeof result?.response === "string"
+          ? result.response
+          : result?.choices?.[0]?.message?.content;
+
+      if (typeof modelReply !== "string" || !modelReply.trim()) {
+        console.error("Workers AI returned an unexpected result shape", {
+          resultKeys:
+            result && typeof result === "object" ? Object.keys(result) : [],
+        });
         return jsonResponse(
           { error: "The AI service did not return a response. Try again shortly." },
           502,
@@ -214,7 +226,7 @@ export default {
       }
 
       return jsonResponse(
-        { reply: result.response.trim() },
+        { reply: modelReply.trim() },
         200,
         requestOrigin || ALLOWED_ORIGINS.values().next().value
       );
