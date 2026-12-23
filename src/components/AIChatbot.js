@@ -17,11 +17,27 @@ export default function AIChatbot() {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const [messagesLeft, setMessagesLeft] = useState(null);
+  const chatbotRef = useRef(null);
   const inputRef = useRef(null);
   const messagesRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnOutsidePointer = (event) => {
+      if (!chatbotRef.current?.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -87,7 +103,7 @@ export default function AIChatbot() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div ref={chatbotRef} className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {isOpen && (
           <motion.section
