@@ -48,7 +48,7 @@ export default function AIChatbot() {
 
     try {
       if (!CHAT_API_URL) {
-        throw new Error("The chatbot API URL has not been configured yet.");
+        throw new Error("The chat assistant is unavailable right now. Please try again later.");
       }
 
       const response = await fetch(`${CHAT_API_URL.replace(/\/$/, "")}/chat`, {
