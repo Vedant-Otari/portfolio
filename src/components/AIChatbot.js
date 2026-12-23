@@ -107,31 +107,10 @@ export default function AIChatbot() {
       <AnimatePresence>
         {isOpen && (
           <motion.section
-            initial={{
-              opacity: 0,
-              y: 28,
-              scale: 0.78,
-              rotate: 2,
-              filter: "blur(10px)",
-              clipPath: "circle(0% at 95% 95%)",
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              rotate: 0,
-              filter: "blur(0px)",
-              clipPath: "circle(150% at 95% 95%)",
-            }}
-            exit={{
-              opacity: 0,
-              y: 20,
-              scale: 0.82,
-              rotate: -2,
-              filter: "blur(8px)",
-              clipPath: "circle(0% at 95% 95%)",
-            }}
-            transition={{ type: "spring", stiffness: 240, damping: 24, mass: 0.8 }}
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 320, damping: 30, mass: 0.7 }}
             style={{ transformOrigin: "bottom right" }}
             aria-label="AI chatbot"
             className="flex h-[min(70vh,32rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
