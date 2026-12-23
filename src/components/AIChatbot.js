@@ -127,7 +127,6 @@ export default function AIChatbot() {
                 </span>
                 <div>
                   <h2 className="font-semibold leading-tight">AI Assistant</h2>
-                  <p className="text-xs text-gray-300">Portfolio assistant</p>
                 </div>
               </div>
               <button
