@@ -16,6 +16,7 @@ export default function AIChatbot() {
     },
   ]);
   const [isLoading, setIsLoading] = useState(false);
+  const [messagesLeft, setMessagesLeft] = useState(null);
   const inputRef = useRef(null);
   const messagesRef = useRef(null);
 
@@ -29,9 +30,9 @@ export default function AIChatbot() {
     }
   }, [messages, isLoading]);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const trimmedQuestion = question.trim();
+  const handleSubmit = async (event, suggestedQuestion) => {
+    event?.preventDefault();
+    const trimmedQuestion = (suggestedQuestion || question).trim();
     if (!trimmedQuestion || isLoading) return;
 
     const history = messages
@@ -57,9 +58,17 @@ export default function AIChatbot() {
       });
       const data = await response.json();
       if (!response.ok) {
+        if (response.status === 429 && data.resetAt) {
+          const resetTime = new Date(data.resetAt).toLocaleTimeString([], {
+            hour: "numeric", minute: "2-digit",
+          });
+          setMessagesLeft(0);
+          throw new Error(`You've reached today's chat limit. It resets at ${resetTime} your local time.`);
+        }
         throw new Error(data.error || "The assistant could not answer just now.");
       }
 
+      if (Number.isInteger(data.remaining)) setMessagesLeft(data.remaining);
       setMessages((current) => [
         ...current,
         { role: "assistant", text: data.reply },
@@ -155,6 +164,22 @@ export default function AIChatbot() {
                 </div>
               ))}
 
+              {messages.length === 1 && !isLoading && (
+                <div className="flex flex-wrap gap-2" aria-label="Suggested questions">
+                  {["What are your skills?", "Tell me about your projects", "What is your experience?"]
+                    .map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        onClick={() => handleSubmit(null, suggestion)}
+                        className="rounded-full border border-tertiary/30 bg-white px-3 py-1.5 text-left text-xs text-secondary transition hover:border-tertiary hover:bg-tertiary/5 focus:outline-none focus:ring-2 focus:ring-tertiary/30"
+                      >
+                        {suggestion}
+                      </button>
+                    ))}
+                </div>
+              )}
+
               {isLoading && (
                 <div className="flex justify-start">
                   <div
@@ -178,6 +203,11 @@ export default function AIChatbot() {
               onSubmit={handleSubmit}
               className="flex items-center gap-2 border-t border-gray-200 bg-white p-3"
             >
+              {messagesLeft !== null && (
+                <span className="sr-only" aria-live="polite">
+                  {messagesLeft} messages left today
+                </span>
+              )}
               <label htmlFor="chatbot-question" className="sr-only">
                 Ask the AI assistant
               </label>
@@ -200,6 +230,11 @@ export default function AIChatbot() {
                 <IoIosSend aria-hidden="true" />
               </button>
             </form>
+            {messagesLeft !== null && (
+              <p className="border-t border-gray-100 bg-white px-4 pb-2 text-right text-xs text-gray-500" aria-hidden="true">
+                {messagesLeft} {messagesLeft === 1 ? "message" : "messages"} left today
+              </p>
+            )}
           </motion.section>
         )}
       </AnimatePresence>
