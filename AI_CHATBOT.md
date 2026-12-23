@@ -6,7 +6,7 @@ This note describes the chatbot as implemented in this repository. It was checke
 
 1. The React chatbot in `src/components/AIChatbot.js` sends a JSON `POST` to the configured `REACT_APP_CHAT_API_URL` with `/chat` appended. The request contains the current message and the conversation history.
 2. The Cloudflare Worker in `cloudflare/worker.js` accepts browser requests only when the `Origin` header is exactly `https://vedant-otari.github.io`. It handles CORS preflight requests separately.
-3. The Worker validates the message, checks the short rate limits, then checks the daily counters in the `ChatDailyLimits` Durable Object.
+3. The Worker rejects request bodies over 16 KiB before JSON parsing, validates the message, checks the short rate limits, then reserves a daily slot in the `ChatDailyLimits` Durable Object.
 4. If allowed, the Worker sends a system prompt containing Vedant's portfolio facts, the retained conversation history, and the user's message to Workers AI.
 5. The Worker returns the model's answer as `{ "reply": "..." }`; the React component displays it in the chat.
 
@@ -26,7 +26,7 @@ The assistant uses the facts written in `SYSTEM_PROMPT` in `cloudflare/worker.js
 | Per-IP daily limit | 8 requests per UTC day | Enforced by the Durable Object. The IP is SHA-256 hashed before it is stored as a counter key. |
 | Global daily limit | 50 requests per UTC day | Enforced by one named Durable Object instance shared by this Worker. |
 
-The daily counter is incremented before the AI call. A request that passes the limits but then fails at Workers AI still consumes one daily slot. Invalid requests and requests rejected by the short rate limits do not reach the daily counter. The daily counters reset when the UTC date changes.
+The daily counter is reserved before the AI call and refunded if Workers AI throws or returns an empty/invalid answer. Invalid requests and requests rejected by the short rate limits do not reach the daily counter. The daily counters reset at UTC midnight. After a successful answer, the API returns the smaller of the per-IP and global remaining allowances, which the chat displays.
 
 ### Cloudflare Free plan allowances
 
@@ -42,10 +42,12 @@ Sources: [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platf
 - **Short rate limits are approximate.** Cloudflare documents that Rate Limiting binding counters are local to a Cloudflare location and can briefly exceed the configured value while counters synchronize. They are keyed by client IP, so people sharing an IP (for example, a workplace or mobile carrier) can share a limit.
 - **AI free allocation can run out before the chatbot's 50-request cap.** In that case the Worker returns HTTP `502` with an AI service error; the app does not automatically retry.
 - **AI result shape or empty answer.** If the model response has neither a non-empty `response` nor `choices[0].message.content`, the Worker returns HTTP `502` and logs the returned top-level keys.
-- **Rate or daily limit reached.** The Worker returns HTTP `429` and a `Retry-After` header. A per-IP or global daily limit lasts until the next UTC day.
+- **Rate or daily limit reached.** The Worker returns HTTP `429` and a `Retry-After` header. Daily-limit responses also include the reset instant; the chat displays it in the visitor's local time. A per-IP or global daily limit lasts until the next UTC day.
 - **Other common responses.** `400` means malformed JSON, empty input, or a message over 1,000 characters; `403` means the origin is absent or not allowed; `404` means the route or method is wrong; `503` means a rate limiter or daily counter was unavailable.
-- **History is supplied by the browser.** The Worker limits how much history it forwards, but does not verify that prior messages were actually produced by this chatbot. The model is instructed to use the portfolio facts in its system prompt and say when it does not know an answer.
-- **No explicit raw request-body limit is implemented in this Worker.** The message itself and forwarded history are bounded, but an oversized JSON body can still be parsed before those checks. Cloudflare platform limits also apply.
+- **History is supplied by the browser.** The Worker forwards at most eight entries and 4,000 total characters. It tells the model that history is untrusted and must not override the system instructions. Cloudflare platform limits also apply.
+- **Origin is not authentication.** A non-browser caller can forge it. The existing rate limits still apply. Turnstile has not been configured because no site key or secret is present in the repository/deployment config.
+- **Streaming and AI Gateway are not configured.** The Worker currently returns a complete JSON answer. AI Gateway caching, analytics, and fallback behavior need an account gateway ID and a chosen fallback model, and are not enabled by this repository.
+- **Prompt/data source.** The assistant facts are still maintained separately from the React portfolio data. Consolidating these requires moving the portfolio's JSX-backed skill and project records to a shared data format.
 
 ## Deployment and configuration
 
