@@ -38,7 +38,7 @@ function FormattedMessage({ text }) {
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
-    blocks.push(<p key={blocks.length} className="mb-2 last:mb-0">{paragraph.join(" ") .trim().split(/\s+/).length ? renderInlineMarkdown(paragraph.join(" ").trim()) : null}</p>);
+    blocks.push(<p key={blocks.length} className="mb-2 last:mb-0">{renderInlineMarkdown(paragraph.join(" ").trim())}</p>);
     paragraph = [];
   };
   const flushList = () => {
