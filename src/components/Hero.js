@@ -35,21 +35,21 @@ export default function Hero() {
     >
       <div className="flex w-full justify-center lg:justify-between overflow-hidden flex-col lg:flex-row">
         <div className="pt-20 lg:pt-0 lg:w-3/5 flex justify-center flex-col px-7 lg:px-14">
-          <motion.div
+          <motion.h1
             initial={{ opacity: 0, x: "-100%" }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.5, delay: 0.2 }}
             className="text-secondary poppins text-6xl lg:text-8xl font-semibold px-10"
           >
             I'm Vedant Otari
-          </motion.div>
+          </motion.h1>
           <motion.div
             initial={{ opacity: 0, x: "-100%" }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.5, delay: 1.5 }}
             className="text-slate-400 md:text-slate-600  font-medium text-3xl lg:text-4xl pt-4 pl-1"
           >
-            Full-Stack Developer | Software Engineer
+            Building scalable full-stack applications
           </motion.div>
         </div>
         <div className="hidden lg:block w-2/5 bg-transparent relative">
