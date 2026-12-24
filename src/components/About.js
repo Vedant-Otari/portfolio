@@ -61,14 +61,7 @@ export default function About() {
           <div className="py-2">
             <span className="font-semibold">Degree: </span>
             <span className="font-normal text-gray-500">
-              <a
-                rel="noopener noreferrer"
-                href="https://drive.google.com/file/d/1vbrvwHnIUqgse3--5G3Czbe892FofvtD/view?usp=sharing"
-                target="_blank"
-              >
-                {" "}
-                B.Tech. ( Computer Science and Engineering )
-              </a>{" "}
+              B.Tech. in Computer Science and Engineering
             </span>
           </div>
           <div className="py-2">
@@ -91,7 +84,7 @@ export default function About() {
           <div className="py-2">
             <span className="font-semibold">Currently Working: </span>
             <span className="font-normal text-gray-500">
-              Mobifilia Software India LLP (2+ yrs)
+              Mobifilia Software India LLP
             </span>
           </div>
         </motion.div>
@@ -110,6 +103,7 @@ export default function About() {
             target="_blank"
             rel="noopener noreferrer"
             title="LinkedIn"
+            aria-label="LinkedIn profile"
             className="w-full flex justify-center px-5 py-3 md:py-4 
                       group transition-transform duration-300 hover:scale-125"
           >
@@ -120,6 +114,7 @@ export default function About() {
             target="_blank"
             rel="noopener noreferrer"
             title="Github"
+            aria-label="GitHub profile"
             className="w-full flex justify-center px-5 py-3 md:py-4 
                       group transition-transform duration-300 hover:scale-125"
           >
@@ -130,6 +125,7 @@ export default function About() {
             target="_blank"
             rel="noopener noreferrer"
             title="Leetcode"
+            aria-label="LeetCode profile"
             className="w-full flex justify-center px-5 py-3 md:py-4 
                       group transition-transform duration-300 hover:scale-125"
           >
@@ -146,8 +142,7 @@ export default function About() {
           transition={{ duration: 1 }}
           className="mx-auto flex items-center bg-tertiary p-5 text-center text-white md:rounded-tl-xl md:p-10 md:text-left md:text-xl"
         >
-          Software Engineer with nearly 3 years of industry experience
-          building and maintaining scalable, production-ready full-stack
+          Software Engineer building and maintaining scalable, production-ready full-stack
           applications using React, Node.js, Laravel, and Vue.js.
 
           <br />
