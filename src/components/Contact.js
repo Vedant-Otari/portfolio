@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import packageJson from "../../package.json";
 import wave1 from "../assests/images/wave1.svg";
 import wave2 from "../assests/images/wave2.svg";
 import resume from "../assests/resumes/Vedant_Otari_resume.pdf";
@@ -65,6 +66,9 @@ export default function Contact() {
         <img className="absolute scale-x-[-1] opacity-90" src={wave2} alt="" />
         <img className="" src={wave1} alt="" />
       </div>
+      <p className="py-3 text-center text-xs tracking-wider text-gray-500">
+        Version {packageJson.version}
+      </p>
     </motion.section>
   );
 }
