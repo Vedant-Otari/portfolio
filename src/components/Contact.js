@@ -23,7 +23,7 @@ export default function Contact() {
       <div>
         <h2 className="mb-4  text-3xl md:text-5xl  font-bold text-center text-white">Contact</h2>
         <div className="mb-8 lg:mb-16 font-light text-center text-gray-400 sm:text-xl">
-          Here are my some of my social links. Feel free to contact me.
+          Here are some of my social links. Feel free to contact me.
           <div className="text-white pt-10 w-fit mx-auto flex flex-col items-center">
             <a
               rel="noreferrer"
