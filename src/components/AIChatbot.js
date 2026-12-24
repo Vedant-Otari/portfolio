@@ -6,6 +6,109 @@ import { IoIosClose, IoIosSend } from "react-icons/io";
 const CHAT_API_URL =
   process.env.REACT_APP_CHAT_API_URL;
 
+
+const renderInlineMarkdown = (text) => {
+  const tokenPattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g;
+  return text.split(tokenPattern).filter(Boolean).map((token, index) => {
+    if ((token.startsWith("**") && token.endsWith("**")) || (token.startsWith("__") && token.endsWith("__"))) {
+      return <strong key={index} className="font-semibold">{token.slice(2, -2)}</strong>;
+    }
+    if ((token.startsWith("*") && token.endsWith("*")) || (token.startsWith("_") && token.endsWith("_"))) {
+      return <em key={index}>{token.slice(1, -1)}</em>;
+    }
+    if (token.startsWith("`") && token.endsWith("`")) {
+      return <code key={index} className="rounded bg-gray-100 px-1 py-0.5 font-mono text-[0.9em]">{token.slice(1, -1)}</code>;
+    }
+    const link = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (link) {
+      return <a key={index} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-tertiary underline underline-offset-2 break-all">{link[1]}</a>;
+    }
+    return token;
+  });
+};
+
+function FormattedMessage({ text }) {
+  const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+  const blocks = [];
+  let paragraph = [];
+  let listItems = [];
+  let listType = null;
+  let codeLines = [];
+  let inCode = false;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    blocks.push(<p key={blocks.length} className="mb-2 last:mb-0">{paragraph.join(" ") .trim().split(/\s+/).length ? renderInlineMarkdown(paragraph.join(" ").trim()) : null}</p>);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (!listItems.length) return;
+    const Tag = listType === "ol" ? "ol" : "ul";
+    blocks.push(
+      <Tag key={blocks.length} className={`my-2 space-y-1 pl-5 ${listType === "ol" ? "list-decimal" : "list-disc"}`}>
+        {listItems.map((item, index) => <li key={index} className="pl-0.5">{renderInlineMarkdown(item)}</li>)}
+      </Tag>
+    );
+    listItems = [];
+    listType = null;
+  };
+
+  lines.forEach((line) => {
+    if (line.trim().startsWith("```")) {
+      flushParagraph();
+      flushList();
+      if (inCode) {
+        blocks.push(<pre key={blocks.length} className="my-2 overflow-x-auto rounded-lg bg-gray-900 p-3 text-xs text-gray-100"><code>{codeLines.join("\n")}</code></pre>);
+        codeLines = [];
+        inCode = false;
+      } else {
+        inCode = true;
+      }
+      return;
+    }
+    if (inCode) {
+      codeLines.push(line);
+      return;
+    }
+    const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+    const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (unordered || ordered) {
+      flushParagraph();
+      const nextType = ordered ? "ol" : "ul";
+      if (listType && listType !== nextType) flushList();
+      listType = nextType;
+      listItems.push((unordered || ordered)[1]);
+      return;
+    }
+    flushList();
+    if (!line.trim()) {
+      flushParagraph();
+      return;
+    }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      flushParagraph();
+      const level = heading[1].length;
+      const Tag = level === 1 ? "h3" : level === 2 ? "h4" : "h5";
+      blocks.push(<Tag key={blocks.length} className="mb-1 mt-2 font-semibold leading-snug">{renderInlineMarkdown(heading[2])}</Tag>);
+      return;
+    }
+    if (line.startsWith("> ")) {
+      flushParagraph();
+      blocks.push(<blockquote key={blocks.length} className="my-2 border-l-2 border-tertiary/50 pl-3 italic text-gray-600">{renderInlineMarkdown(line.slice(2))}</blockquote>);
+      return;
+    }
+    paragraph.push(line.trim());
+  });
+
+  if (inCode) {
+    blocks.push(<pre key={blocks.length} className="my-2 overflow-x-auto rounded-lg bg-gray-900 p-3 text-xs text-gray-100"><code>{codeLines.join("\n")}</code></pre>);
+  }
+  flushList();
+  flushParagraph();
+  return <div className="break-words leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{blocks}</div>;
+}
+
 export default function AIChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -146,15 +249,19 @@ export default function AIChatbot() {
                     message.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
-                  <p
-                    className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-5 ${
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                       message.role === "user"
-                        ? "rounded-br-md bg-tertiary text-white"
+                        ? "whitespace-pre-wrap rounded-br-md bg-tertiary text-white"
                         : "rounded-bl-md bg-white text-secondary shadow-sm"
                     }`}
                   >
-                    {message.text}
-                  </p>
+                    {message.role === "assistant" ? (
+                      <FormattedMessage text={message.text} />
+                    ) : (
+                      message.text
+                    )}
+                  </div>
                 </div>
               ))}
 
