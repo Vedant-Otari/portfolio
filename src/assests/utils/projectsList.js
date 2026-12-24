@@ -4,6 +4,7 @@ import clonetubes from "../images/clonetubes.png";
 export const projects = [
   {
     name: "Financial literacy and learning platform",
+    illustration: "learning",
     description: [
       "Led the architecture and end-to-end development of the student portal using Laravel, Inertia.js, Vue.js, and PostgreSQL",
       "Developed student registration, OTP verification, campaign-based onboarding, and account management workflows",
@@ -26,7 +27,8 @@ export const projects = [
     is_work: true,
   },
   {
-    name: "Theatre platform to track shows and connect with artists",
+    name: "Theatre shows and artist networking",
+    illustration: "networking",
     description: [
       "Built and maintained scalable RESTful APIs and backend architecture using Laravel",
       "Designed and optimized PostgreSQL schemas, migrations, and complex queries for performance",
@@ -41,11 +43,12 @@ export const projects = [
     is_work: true,
   },
   {
-    name: "Theatre platform for casting, hiring, and networking",
+    name: "Theatre casting and hiring platform",
+    illustration: "casting",
     description: [
       "Developed and maintained RESTful APIs and backend modules using Laravel",
       "Designed and optimized PostgreSQL schemas, migrations, and query performance",
-      "Built backend–frontend integration with reusable Vue.js components and validations",
+      "Built backend and frontend integrations with reusable Vue.js components and validations",
       "Ensured code quality through unit testing and maintainable architecture",
       "Developed admin dashboards and core platform features",
       "Integrated mail services, Stripe subscriptions, and MinIO for storage and workflows"
@@ -57,6 +60,7 @@ export const projects = [
   },
   {
     name: "Photo headshot printing service",
+    illustration: "photography",
     description: [
       "Designed and developed RESTful APIs for image manipulation, order lifecycle, and user management",
       "Integrated Stripe for payment processing and handled webhooks for event-driven workflows",
@@ -71,9 +75,10 @@ export const projects = [
   },
   {
     image: bestdeal,
-    name: "Bestdeal",
+    name: "BestDeal",
+    earlier: true,
     description: [
-      "BestDeal is a Price comparator website used for comparing the e-commerce products.",
+      "A price comparison website for comparing products across e-commerce stores.",
     ],
     tech: ["React", "MongoDB", "Tailwind", "Django"],
     purpose: "College Mega Project",
@@ -100,8 +105,9 @@ export const projects = [
   {
     image: clonetubes,
     name: "CloneTubes",
+    earlier: true,
     description: [
-      "CloneTubes is a clone of Youtube application. The data is accessed through RapidAPI.",
+      "A YouTube-inspired video browsing app that uses RapidAPI to load video data.",
     ],
     tech: ["React", "Axios", "Material UI"],
     contributers: "Solo",
