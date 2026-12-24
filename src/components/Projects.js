@@ -3,11 +3,32 @@ import { projects } from "../assests/utils/projectsList";
 import { motion, useInView } from "framer-motion";
 import ProjectDetail from "./ProjectDetail";
 import defaultImage from "../assests/images/defaultImage.png";
+import { FaBookOpen, FaCamera, FaUsers } from "react-icons/fa";
+
+const projectIllustrations = {
+  learning: { Icon: FaBookOpen, color: "from-teal-700 to-cyan-900" },
+  networking: { Icon: FaUsers, color: "from-indigo-700 to-slate-900" },
+  casting: { Icon: FaUsers, color: "from-violet-700 to-slate-900" },
+  photography: { Icon: FaCamera, color: "from-amber-700 to-stone-900" },
+};
 
 const Projects = ({ istouch }) => {
   const [showModal, setShowModal] = useState(false);
   const [clickedProject, setClickedProject] = useState(null);
   const delay = istouch ? 0 : 0.1;
+  const renderProjectCards = () => (
+    <div className="grid grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3 lg:px-12">
+      {projects.map((project, index) => (
+        <EachProject
+          project={project}
+          key={project.name}
+          delay={delay * index}
+          setClickedProject={setClickedProject}
+          setShowModal={setShowModal}
+        />
+      ))}
+    </div>
+  );
   return (
     <>
       {showModal && (
@@ -17,20 +38,8 @@ const Projects = ({ istouch }) => {
         />
       )}
       <section id="projects" className="bg-primary pt-10">
-        <h2 className=" text-3xl md:text-5xl text-secondary text-center py-5 font-bold">
-          Projects
-        </h2>
-        <div className="grid grid-cols-1 p-4 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-12">
-          {projects.map((project, index) => (
-            <EachProject
-              project={project}
-              key={index}
-              delay={delay * index}
-              setClickedProject={setClickedProject}
-              setShowModal={setShowModal}
-            />
-          ))}
-        </div>
+        <h2 className="py-5 text-center text-3xl font-bold text-secondary md:text-5xl">Projects</h2>
+        {renderProjectCards()}
       </section>
     </>
   );
@@ -43,7 +52,12 @@ const EachProject = ({ project, delay, setClickedProject, setShowModal }) => {
   const projectIsInView = useInView(refProject, {
     once: true,
   });
-  const projectImage = project.image || defaultImage;
+  const illustration = projectIllustrations[project.illustration || "learning"];
+  const IllustrationIcon = illustration.Icon;
+  const summaryWords = project.description[0].split(" ");
+  const summary = summaryWords.length > 13
+    ? `${summaryWords.slice(0, 13).join(" ")}...`
+    : project.description[0];
 
   return (
     <motion.div
@@ -89,19 +103,26 @@ const EachProject = ({ project, delay, setClickedProject, setShowModal }) => {
           </span>
         </div>
       )}
-      <img
-        className="w-full  aspect-[16/7] object-cover"
-        src={projectImage}
-        alt={project.name}
-        onError={(event) => {
-          event.currentTarget.onerror = null;
-          event.currentTarget.src = defaultImage;
-        }}
-      />
+      {project.image ? (
+        <img
+          className="aspect-[16/7] w-full object-cover"
+          src={project.image}
+          alt={project.name}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = defaultImage;
+          }}
+        />
+      ) : (
+        <div className={`flex aspect-[16/7] flex-col items-center justify-center gap-3 bg-gradient-to-br ${illustration.color} px-5 text-center text-white`} aria-hidden="true">
+          <IllustrationIcon className="text-4xl opacity-90" />
+          <span className="text-lg font-semibold">{project.name}</span>
+        </div>
+      )}
       <div className="bg-gray-700 h-full p-4 text-white">
         <h4 className=" text-center text-2xl">{project.name}</h4>
         <p className="py-2">
-          {project.description[0].split(" ").slice(0, 13).join(" ")}...
+          {summary}
         </p>
         <div className="font-bold">Technologies:</div>
         {project.tech.join(", ")}

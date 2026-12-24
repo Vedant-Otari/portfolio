@@ -76,7 +76,6 @@ export const projects = [
   {
     image: bestdeal,
     name: "BestDeal",
-    earlier: true,
     description: [
       "A price comparison website for comparing products across e-commerce stores.",
     ],
@@ -105,7 +104,6 @@ export const projects = [
   {
     image: clonetubes,
     name: "CloneTubes",
-    earlier: true,
     description: [
       "A YouTube-inspired video browsing app that uses RapidAPI to load video data.",
     ],
