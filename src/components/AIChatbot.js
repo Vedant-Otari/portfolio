@@ -284,8 +284,9 @@ export default function AIChatbot() {
               {isLoading && (
                 <div className="flex justify-start">
                   <div
-                    aria-label="AI is typing"
-                    className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm"
+                    role="status"
+                    aria-label="AI is thinking"
+                    className="flex items-center gap-2 rounded-2xl rounded-bl-md bg-white px-4 py-3 text-sm text-gray-500 shadow-sm"
                   >
                     {[0, 1, 2].map((dot) => (
                       <motion.span
@@ -295,6 +296,7 @@ export default function AIChatbot() {
                         className="h-1.5 w-1.5 rounded-full bg-tertiary"
                       />
                     ))}
+                    <span>Thinking…</span>
                   </div>
                 </div>
               )}
