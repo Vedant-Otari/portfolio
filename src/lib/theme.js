@@ -11,7 +11,7 @@ const subscribe = (notify) => {
   listeners.add(notify);
   return () => listeners.delete(notify);
 };
-export const useTheme = () => useSyncExternalStore(subscribe, read, () => "light");
+export const useTheme = () => useSyncExternalStore(subscribe, read, () => "dark");
 
 const apply = (theme) => {
   document.documentElement.dataset.theme = theme;
