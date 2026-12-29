@@ -4,7 +4,7 @@ This note describes the chatbot as implemented in this repository. It was checke
 
 ## How a chat request works
 
-1. The React chatbot in `src/components/AIChatbot.js` sends a JSON `POST` to the configured `REACT_APP_CHAT_API_URL` with `/chat` appended. The request contains the current message and the conversation history.
+1. The React chatbot in `src/components/chat/` sends a JSON `POST` to the configured `VITE_CHAT_API_URL` with `/chat` appended. The request contains the current message and the conversation history, without questions that failed.
 2. The Cloudflare Worker in `cloudflare/worker.js` accepts browser requests only when the `Origin` header is exactly `https://vedant-otari.github.io`. It handles CORS preflight requests separately.
 3. The Worker rejects request bodies over 16 KiB before JSON parsing, validates the message, checks the short rate limits, then reserves a daily slot in the `ChatDailyLimits` Durable Object.
 4. If allowed, the Worker sends a system prompt containing Vedant's portfolio facts, the retained conversation history, and the user's message to Workers AI.
@@ -12,7 +12,7 @@ This note describes the chatbot as implemented in this repository. It was checke
 
 The AI model is **Google Gemma 4 26B A4B Instruct**, model ID `@cf/google/gemma-4-26b-a4b-it`. The Worker uses temperature `0.3`, disables thinking mode, and sets `max_tokens` to `300` for the generated answer. It supports the model result's `response` field and the OpenAI-style `choices[0].message.content` field.
 
-The assistant uses the facts written in `SYSTEM_PROMPT` in `cloudflare/worker.js`. It does not search the web, read the portfolio at runtime, or retrieve facts from a database. Update that prompt when portfolio facts change.
+`cloudflare/prompt.js` builds the system prompt from `src/content/`, the same files the website uses. The facts are bundled when the Worker is deployed: it does not search the web, read the portfolio at runtime, or retrieve facts from a database. Deploy the Worker again when portfolio facts change.
 
 ## Request and usage limits
 
@@ -47,7 +47,7 @@ Sources: [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platf
 - **History is supplied by the browser.** The Worker forwards at most eight entries and 4,000 total characters. It tells the model that history is untrusted and must not override the system instructions. Cloudflare platform limits also apply.
 - **Origin is not authentication.** A non-browser caller can forge it. The existing rate limits still apply. Turnstile has not been configured because no site key or secret is present in the repository/deployment config.
 - **Streaming and AI Gateway are not configured.** The Worker currently returns a complete JSON answer. AI Gateway caching, analytics, and fallback behavior need an account gateway ID and a chosen fallback model, and are not enabled by this repository.
-- **Prompt/data source.** The assistant facts are still maintained separately from the React portfolio data. Consolidating these requires moving the portfolio's JSX-backed skill and project records to a shared data format.
+- **Prompt/data source.** The website and the assistant share `src/content/`, but they are deployed separately. Until the Worker is deployed again, the assistant answers from the previous facts. Projects marked `hidden: true` are left out of both.
 
 ## Deployment and configuration
 
@@ -57,6 +57,6 @@ Sources: [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platf
 npx wrangler@latest deploy --config cloudflare/wrangler.jsonc
 ```
 
-The React app needs `REACT_APP_CHAT_API_URL` set to the deployed `workers.dev` base URL when building. That value is public in the browser bundle; it is an endpoint address, not a secret. Do not put Cloudflare API tokens in the frontend.
+The React app needs `VITE_CHAT_API_URL` set to the deployed `workers.dev` base URL when building. That value is public in the browser bundle; it is an endpoint address, not a secret. Do not put Cloudflare API tokens in the frontend.
 
 The Worker endpoint is `/chat`. The browser origin allowlist currently contains `https://vedant-otari.github.io` (no `/portfolio/` path, because paths are not part of an origin).
